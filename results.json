@@ -1,0 +1,6 @@
+{
+  "device": "cuda",
+  "baseline_elapsed_s": 0.6058949650000613,
+  "optimized_elapsed_s": 0.0012638120001611242,
+  "speedup": 479.41858830491833
+}

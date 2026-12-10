@@ -38,7 +38,7 @@ def run_optimized():
             model(warm)
 
     # TODO Fix 1: hoist the transfer OUT of the loop
-    # data = ?
+    data = data_cpu.to(device)
 
     if device == "cuda":
         torch.cuda.synchronize()
@@ -46,6 +46,9 @@ def run_optimized():
 
     with torch.no_grad():
         # TODO Fix 2: iterate in BATCH_SIZE-sized chunks over `data`
+        for i in range(0, TOTAL_SAMPLES, BATCH_SIZE):
+            x = data[i:i+BATCH_SIZE]
+            _ = model(x)
         pass
 
     if device == "cuda":

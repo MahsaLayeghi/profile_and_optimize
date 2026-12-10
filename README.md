@@ -22,9 +22,7 @@ nvidia-smi            # confirm T4 attached
 
 ## Reflection (150–250 words)
 
-> Replace this section with your reflection:
->
-> 1. Report your baseline and optimised wall times and the speedup.
-> 2. Why is per-iteration `.to(device)` expensive on real hardware? What actually crosses the PCIe bus each time?
-> 3. Why does a larger batch help a GPU more than a CPU?
-> 4. Name one situation where you would NOT want the biggest possible batch (latency, memory, streaming).
+1. My baseline took 0.605895 seconds, while the optimised version took 0.001264 seconds, resulting in a 479.42× speedup. I achieved this by transferring the entire dataset to the GPU once before timing and increasing the batch size from 1 to 512.
+2. Calling .to(device) in every iteration is expensive because each sample must travel from CPU memory to GPU memory through the PCIe bus. Each transfer contains 128 float32 values (512 bytes). Repeating this process 4,096 times introduces significant communication overhead.
+3. GPUs have thousands of processing cores that can perform calculations in parallel. Larger batches keep more of these cores busy and improve GPU utilisation. CPUs have fewer cores, so they generally benefit less from larger batches.
+4. I would avoid using the largest possible batch in a real-time application, such as live video processing. Waiting for enough frames to fill a large batch would increase latency and delay the results.
